@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: envio-indexer
+networks:
+- id: 10143
+  start_block: 0
+  contracts:
+  - name: CrystalMarket
+    address:
+    - 0x9fA48CFB43829A932A227E4d7996e310ccf40E9C
+    handler: src/EventHandlers.ts
+    events:
+    - event: OrdersFilled(address indexed caller, uint256 amounts, uint256 info, bytes filled)
+    - event: OrdersUpdated(address indexed caller, bytes orderData)
+    - event: ParamsChanged(address indexed market, uint256 maxPrice, uint256 fee, address gov)
+    - event: RewardsClaimed(address indexed caller, uint256 quoteAmount, uint256 baseAmount)
+unordered_multichain_mode: true
+preload_handlers: true

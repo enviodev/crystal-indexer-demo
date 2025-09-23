@@ -1,0 +1,29 @@
+type CrystalMarket_OrdersFilled {
+  id: ID!
+  caller: String!
+  amounts: BigInt!
+  info: BigInt!
+  filled: String!
+}
+
+type CrystalMarket_OrdersUpdated {
+  id: ID!
+  caller: String!
+  orderData: String!
+}
+
+type CrystalMarket_ParamsChanged {
+  id: ID!
+  market: String!
+  maxPrice: BigInt!
+  fee: BigInt!
+  gov: String!
+}
+
+type CrystalMarket_RewardsClaimed {
+  id: ID!
+  caller: String!
+  quoteAmount: BigInt!
+  baseAmount: BigInt!
+}
+
