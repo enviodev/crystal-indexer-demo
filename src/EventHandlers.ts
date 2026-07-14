@@ -1,15 +1,11 @@
 /*
  * Please refer to https://docs.envio.dev for a thorough guide on all Envio indexer features
  */
-import {
-  CrystalMarket,
-  CrystalMarket_OrdersFilled,
-  CrystalMarket_OrdersUpdated,
-  CrystalMarket_ParamsChanged,
-  CrystalMarket_RewardsClaimed,
-} from "generated";
+import { indexer, CrystalMarket_OrdersFilled, CrystalMarket_OrdersUpdated, CrystalMarket_ParamsChanged, CrystalMarket_RewardsClaimed } from "envio";
 
-CrystalMarket.OrdersFilled.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "CrystalMarket", event: "OrdersFilled" },
+  async ({ event, context }) => {
   const entity: CrystalMarket_OrdersFilled = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     caller: event.params.caller,
@@ -19,9 +15,12 @@ CrystalMarket.OrdersFilled.handler(async ({ event, context }) => {
   };
 
   context.CrystalMarket_OrdersFilled.set(entity);
-});
+}
+);
 
-CrystalMarket.OrdersUpdated.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "CrystalMarket", event: "OrdersUpdated" },
+  async ({ event, context }) => {
   const entity: CrystalMarket_OrdersUpdated = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     caller: event.params.caller,
@@ -29,9 +28,12 @@ CrystalMarket.OrdersUpdated.handler(async ({ event, context }) => {
   };
 
   context.CrystalMarket_OrdersUpdated.set(entity);
-});
+}
+);
 
-CrystalMarket.ParamsChanged.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "CrystalMarket", event: "ParamsChanged" },
+  async ({ event, context }) => {
   const entity: CrystalMarket_ParamsChanged = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     market: event.params.market,
@@ -41,9 +43,12 @@ CrystalMarket.ParamsChanged.handler(async ({ event, context }) => {
   };
 
   context.CrystalMarket_ParamsChanged.set(entity);
-});
+}
+);
 
-CrystalMarket.RewardsClaimed.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "CrystalMarket", event: "RewardsClaimed" },
+  async ({ event, context }) => {
   const entity: CrystalMarket_RewardsClaimed = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     caller: event.params.caller,
@@ -52,4 +57,5 @@ CrystalMarket.RewardsClaimed.handler(async ({ event, context }) => {
   };
 
   context.CrystalMarket_RewardsClaimed.set(entity);
-});
+}
+);

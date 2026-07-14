@@ -1,8 +1,5 @@
 import assert from "assert";
-import { 
-  TestHelpers,
-  CrystalMarket_OrdersFilled
-} from "generated";
+import { TestHelpers, CrystalMarket_OrdersFilled } from "envio";
 const { MockDb, CrystalMarket } = TestHelpers;
 
 describe("CrystalMarket contract OrdersFilled event tests", () => {
